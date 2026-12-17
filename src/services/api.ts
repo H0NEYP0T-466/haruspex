@@ -5,6 +5,15 @@
 
 const API_BASE = 'http://localhost:8014/api';
 
+export interface URLReport {
+  model: string;
+  hostname: string;
+  verdict: string;
+  scores: Record<string, number>;
+  observations: string[];
+  effects?: Record<string, number>;
+}
+
 export interface PredictionReport {
   sample: {
     id: string;
@@ -178,6 +187,14 @@ class HaruspexAPI {
     }
 
     return response.json();
+  }
+
+  async scanURL(url: string): Promise<URLReport> {
+    return this.request<URLReport>('/phishing', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ url }),
+    });
   }
 
   async health(): Promise<HealthResponse> {

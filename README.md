@@ -1,11 +1,17 @@
 <h1 align="center">HARUSPEX</h1>
 
 <p align="center">
-  <strong>Explainable AI Framework for Zero-Day Malware Detection & Digital Forensic Investigation</strong>
+  <strong>Explainable malware analysis, digital forensics and phishing detection</strong>
 </p>
 
 <p align="center">
-  HARUSPEX bridges the gap between AI model explanations and forensic evidence by correlating SHAP/LIME feature attributions with PE analysis findings into unified investigation reports.
+  HARUSPEX analyzes Windows executables and suspicious URLs. It connects SHAP and LIME explanations to forensic evidence from files and classifies URLs without opening the destination.
+</p>
+
+<p align="center">
+  <a href="HARUSPEX_Documentation.pdf"><strong>Project report (PDF)</strong></a> ·
+  <a href="HARUSPEX_Presentation.pptx"><strong>PowerPoint with speaker notes</strong></a> ·
+  <a href="HARUSPEX_Presentation.pdf"><strong>View slides (PDF)</strong></a>
 </p>
 
 <p align="center">
@@ -41,6 +47,7 @@
 
 - [Architecture](#architecture)
 - [Features](#features)
+- [Phishing website detection](#phishing-website-detection)
 - [Demo / Links](#demo--links)
 - [Installation](#installation)
 - [Usage](#usage)
@@ -75,6 +82,7 @@
 
 ## Features
 
+- **Phishing detection** classifies URLs as benign, defacement, malware or phishing. The interface shows how masking each URL component changes the phishing score.
 - **Multi-Model Ensemble**: XGBoost, LightGBM, Group-MLP, and TabNet classifiers
 - **Explainable AI**: TreeSHAP global/local explanations + LIME local interpretable explanations
 - **Forensic Correlation**: Core innovation - correlates AI feature attributions with PE static analysis (LIEF), YARA rules, and IOC extraction into unified severity-scored reports
@@ -88,10 +96,94 @@
 
 ---
 
+## Phishing website detection
+
+**Model setup** — The dataset and trained weights are excluded from Git. For a fresh clone, [run the standalone Kaggle notebook and install the exported ZIP](#reproducing-the-kaggle-run) before scanning. The URL endpoint returns HTTP 503 when the weights are unavailable.
+
+Open **Phishing detection** in the sidebar or visit `/phishing`. The dedicated URL classifier runs independently of the BODMAS and EMBER file models. It reads the URL text without resolving the hostname, following redirects or downloading a page. Remove sensitive tokens before submitting. The API returns the hostname, predicted class, four class scores, component masking effects and rule-based observations.
+
+![HARUSPEX URL analysis showing the result for example.org/login](presentation/demo.png)
+
+```bash
+curl -X POST http://localhost:8014/api/phishing \
+  -H 'Content-Type: application/json' \
+  -d '{"url":"https://example.org/account"}'
+```
+
+### Data and evaluation
+
+The [Kaggle Malicious URLs dataset](https://www.kaggle.com/datasets/sid321axn/malicious-urls-dataset) contains 651,191 labeled URLs from 2021. The original counts are 428,103 benign, 96,457 defacement, 94,111 phishing and 32,520 malware. Only one label describes phishing. The other malicious classes describe different threats.
+
+The notebook strips HTTP(S) schemes and normalizes hostnames because URL formatting differs substantially by class. It drops malformed rows, duplicates and conflicting labels. It groups URLs by approximate base domain before splitting into training, validation and test sets. The grouping uses the last two labels, or three for short second-level labels under two-letter suffixes. This heuristic can misgroup domains with unusual public suffixes.
+
+The [data audit](outputs/reports/phishing/v2/audit.json) found no missing or blank fields. Cleaning removed 4,602 rejected URLs, 11,244 duplicates after normalization and 8,078 rows with conflicting labels. The remaining 627,267 samples include 438,086 training, 93,711 validation and 95,470 test URLs. See the [class distributions, lengths, entropy and punctuation](outputs/plots/phishing/v2/eda.png) and [feature correlations](outputs/plots/phishing/v2/correlation.png).
+
+### Weighted sampling and cross-validation
+
+The [V2 training notebook](phishing/v2/haruspex-v2.ipynb) compared three sampling strategies using the same CNN and three stratified group folds within the training partition. Each fold computed weights from its own training labels. Validation and test samples kept their natural frequencies.
+
+| CNN training strategy | Mean macro F1 | Phishing precision | Phishing recall | Benign URLs flagged |
+|---|---:|---:|---:|---:|
+| Unweighted | 81.59% | 68.90% | 57.33% | 3.91% |
+| Inverse square root | 80.82% | 58.81% | 67.98% | 8.71% |
+| Inverse frequency | 77.70% | 47.18% | 77.34% | 17.36% |
+
+Full balancing caused the most false alarms. Partial balancing preserved more precision. The unweighted control had the highest mean macro F1. The final gains combine sampling, ensembling and score adjustment. See [fold results](outputs/reports/phishing/v2/cv.json) and [experiment design and URLBERT research](phishing/v2/README.md).
+
+### Model selection
+
+| Candidate | Validation accuracy | Macro F1 | Phishing recall |
+|---|---:|---:|---:|
+| XGBoost | 88.46% | 83.91% | 56.44% |
+| CatBoost | 88.22% | 83.36% | 55.62% |
+| Weighted CNN | 87.99% | 83.79% | 68.49% |
+| Byte transformer | 86.18% | 81.95% | 69.96% |
+| CNN–transformer | 85.55% | 80.83% | 74.48% |
+| Adjusted ensemble | 89.38% | 85.20% | 66.12% |
+
+V2 averages the three neural models' class scores, multiplies the phishing score by 0.65 and renormalizes. This validation-selected factor reduces false alarms from oversampling. Each model reads up to 192 UTF-8 bytes, retaining the first 128 and last 64 for long inputs. The UI shows the change in phishing score when each URL component is masked. Masking can produce unrealistic inputs, so these changes indicate model sensitivity.
+
+The [random split diagnostic](outputs/reports/phishing/v2/random.json) reached 93.55% accuracy with a weighted CNN. It shared 15,093 domain groups between partitions. The grouped evaluation below better reflects predictions on unseen domains.
+
+### Results on the same 95,470 test URLs
+
+| Metric | V1 CNN | V2 ensemble |
+|---|---:|---:|
+| Accuracy | 89.11% | 90.00% |
+| Macro F1 | 83.80% | 85.17% |
+| Macro ROC AUC | 0.9595 | 0.9670 |
+| Phishing precision | 73.34% | 75.39% |
+| Phishing recall | 63.91% | 71.28% |
+| Phishing F1 | 68.30% | 73.28% |
+| Benign URLs flagged as any threat | 3.39% | 3.20% |
+
+V2 correctly identified 1,032 more phishing URLs than V1. About 29% of phishing URLs still received another label. Defacement recall decreased from 80.34% to 77.40%. These comparisons reuse V1's benchmark. A new time period is needed to assess newer threats.
+
+![V2 confusion matrix](outputs/plots/phishing/v2/confusion.png)
+![V2 precision-recall curves](outputs/plots/phishing/v2/pr.png)
+
+See [full metrics](outputs/reports/phishing/v2/metrics.json), [ROC curves](outputs/plots/phishing/v2/roc.png) and [learning curves](outputs/plots/phishing/v2/learning.png).
+
+### Reproducing the Kaggle run
+
+1. Open the [standalone V2 notebook](phishing/v2/haruspex-v2.ipynb) on Kaggle, attach `sid321axn/malicious-urls-dataset`, enable a GPU and run all cells. Alternatively, set your account in [kernel metadata](phishing/v2/kernel-metadata.json) and run `kaggle kernels push -p phishing/v2` from the repository root.
+2. Download `haruspex-v2.zip` from the completed notebook output. It includes three neural checkpoints, metrics, sampling histories and plots.
+3. Run `python backend/scripts/install_url_model.py outputs/haruspex-v2.zip` after saving the ZIP under `outputs/`, then restart FastAPI. The installer writes to the `phishing/v2/` subdirectories of models, reports and plots under the configured output directory. The active manifest is `outputs/models/phishing/metrics.json` by default. Model binaries and dataset archives are excluded from Git.
+4. To restore the [V1 baseline](phishing/haruspex.ipynb), install `outputs/haruspex-url.zip` with the same script and restart FastAPI.
+
+### Interpretation
+
+Scores are uncalibrated. A benign prediction cannot establish safety. This historical dataset may contain source-specific patterns and cannot measure performance on current campaigns. URL text alone cannot reveal page content, compromised legitimate pages or redirect destinations. The observations are independent checks and do not attribute the model's decision to particular features.
+
+---
+
 ## Demo / Links
 
 | Resource | Link |
 |----------|------|
+| Project documentation | [22-page report](HARUSPEX_Documentation.pdf) including phishing detection on pages 19–22 |
+| Presentation | [Editable PowerPoint with speaker notes](HARUSPEX_Presentation.pptx) · [PDF slides](HARUSPEX_Presentation.pdf) |
+| URL experiments | [Notebook](phishing/v2/haruspex-v2.ipynb) · [Methodology](phishing/v2/README.md) · [Test metrics](outputs/reports/phishing/v2/metrics.json) |
 | Repository | [github.com/H0NEYP0T-466/haruspex](https://github.com/H0NEYP0T-466/haruspex) |
 | Issues | [Report a Bug](https://github.com/H0NEYP0T-466/haruspex/issues) |
 | Contributing | [CONTRIBUTING.md](CONTRIBUTING.md) |
@@ -234,6 +326,7 @@ npm run build  # Production build
 
 | Method | Path | Description |
 |--------|------|-------------|
+| `POST` | `/api/phishing` | Classify a URL without visiting the destination |
 | `POST` | `/api/predict` | Full investigation pipeline (PE file or feature vector) |
 | `POST` | `/api/predict/vector` | Predict from JSON feature vector |
 | `POST` | `/api/predict/all` | Run all loaded models on the same uploaded PE/vector sample |
@@ -878,6 +971,9 @@ source .venv/bin/activate
 
 # Run all tests
 pytest tests/ -v
+
+# URL parsing, API, model loading and inference
+python -m pytest tests/unit/test_phishing.py -q
 
 # Run specific test modules
 pytest tests/unit/test_models.py -v

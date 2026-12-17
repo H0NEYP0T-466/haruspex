@@ -1,0 +1,11 @@
+{
+  "id": "h0neyp0t/haruspex-url-classification",
+  "title": "Haruspex URL Classification",
+  "code_file": "haruspex.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": false,
+  "dataset_sources": ["sid321axn/malicious-urls-dataset"]
+}

@@ -1,0 +1,28 @@
+{
+  "raw": 651191,
+  "missing": {
+    "url": 0,
+    "type": 0
+  },
+  "blank": {
+    "url": 0,
+    "type": 0
+  },
+  "duplicates": 10066,
+  "raw_counts": {
+    "benign": 428103,
+    "defacement": 96457,
+    "phishing": 94111,
+    "malware": 32520
+  },
+  "rejected": 4602,
+  "normalized_duplicates": 11244,
+  "conflicting_rows": 8078,
+  "retained": 627267,
+  "counts": {
+    "benign": 420013,
+    "defacement": 94877,
+    "phishing": 88774,
+    "malware": 23603
+  }
+}

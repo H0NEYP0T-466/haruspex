@@ -1,0 +1,13 @@
+{
+  "id": "h0neyp0t/haruspex-url-v2",
+  "title": "Haruspex URL V2",
+  "code_file": "haruspex-v2.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": false,
+  "dataset_sources": [
+    "sid321axn/malicious-urls-dataset"
+  ]
+}

@@ -19,6 +19,7 @@ for p in [_backend_dir, _project_root]:
         sys.path.insert(0, str(p))
 
 from haruspex.api.routes.explain import router as explain_router
+from haruspex.api.routes.phishing import router as phishing_router
 from haruspex.api.routes.predict import router as predict_router
 from haruspex.config import API_HOST, API_PORT, ensure_output_dirs
 from haruspex.models.xgboost_model import XGBoostDetector
@@ -187,6 +188,7 @@ app.add_middleware(
 )
 
 # Register routers
+app.include_router(phishing_router, prefix="/api", tags=["phishing"])
 app.include_router(predict_router, prefix="/api", tags=["prediction"])
 app.include_router(explain_router, prefix="/api", tags=["explanation"])
 

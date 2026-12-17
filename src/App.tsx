@@ -1,5 +1,6 @@
 import { BrowserRouter, Routes, Route, NavLink } from 'react-router-dom';
 import { useState, useEffect } from 'react';
+import PhishingPage from './pages/PhishingPage';
 import UploadPage from './pages/UploadPage';
 import DashboardPage from './pages/DashboardPage';
 import ExplorerPage from './pages/ExplorerPage';
@@ -70,7 +71,7 @@ function App() {
 
           {/* Model Group Selector */}
           <div className="model-group-selector">
-            <div className="model-group-label">Inference Models</div>
+            <div className="model-group-label">PE file models</div>
             <div className="model-group-dropdown-wrapper">
               <button
                 className="model-group-dropdown-trigger"
@@ -134,6 +135,12 @@ function App() {
               <span className="nav-icon"></span>
               <span>Explorer</span>
             </NavLink>
+            <NavLink to="/phishing" className="nav-link" aria-label="Phishing detection">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
+                <path d="M12 2 3 6v6q0 6 9 10 9-4 9-10V6Z M12 7v6m0 2v2"/>
+              </svg>
+              <span>Phishing detection</span>
+            </NavLink>
           </nav>
 
           <div className="sidebar-footer">
@@ -150,6 +157,7 @@ function App() {
             <Route path="/" element={<UploadPage modelGroup={modelGroup} />} />
             <Route path="/dashboard" element={<DashboardPage modelGroup={modelGroup} />} />
             <Route path="/explorer" element={<ExplorerPage modelGroup={modelGroup} />} />
+            <Route path="/phishing" element={<PhishingPage />} />
           </Routes>
         </main>
       </div>
