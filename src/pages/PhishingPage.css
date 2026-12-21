@@ -30,3 +30,25 @@
 .url-effects { margin-top: 12px; }
 .url-effects div { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px; padding: 8px 0; border-bottom: 1px solid var(--border-muted); }
 .url-effects dd { margin: 0; font-variant-numeric: tabular-nums; }
+
+.url-examples { min-width: 0; border: 0; padding: 0; margin: 22px 0 0; }
+.url-examples legend { font-weight: 700; margin-bottom: 10px; }
+.url-examples > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.url-examples button {
+  padding: 10px 16px;
+  font: inherit;
+  font-weight: 600;
+  background: var(--canvas-default);
+  color: var(--fg-default);
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+}
+.url-examples button:hover { border-color: var(--fg-default); }
+.url-examples button[aria-pressed=true] { background: var(--fg-default); color: var(--surface-bone); }
+.url-examples button:focus-visible { outline: 2px solid var(--olive); outline-offset: 3px; }
+.url-examples button:disabled { cursor: wait; opacity: .7; }
+@media (max-width: 560px) {
+  .url-examples > div { display: grid; grid-template-columns: repeat(2, 1fr); }
+  .url-examples button { padding-inline: 4px; font-size: .82rem; }
+}
