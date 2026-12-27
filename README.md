@@ -1,4 +1,6 @@
-<h1 align="center">HARUSPEX</h1>
+<h1 align="center">
+  <img src="docs/assets/banner.svg" width="100%" alt="HARUSPEX — Explainable security analysis">
+</h1>
 
 <p align="center">
   <strong>Explainable malware analysis, digital forensics and phishing detection</strong>
