@@ -1,22 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-labelledby="t d"><title id="t">HARUSPEX</title><desc id="d">A polished forensic magnifying lens illuminates abstract evidence fragments against charcoal slate.</desc>
-<defs><radialGradient id="bg" cx=".72" cy=".4" r=".8"><stop stop-color="#393d43"/><stop offset=".57" stop-color="#222429"/><stop offset="1" stop-color="#151619"/></radialGradient><radialGradient id="lens" cx=".3" cy=".22" r=".85"><stop stop-color="#d6d4a4" stop-opacity=".55"/><stop offset=".36" stop-color="#4c6e68" stop-opacity=".6"/><stop offset="1" stop-color="#102a2c" stop-opacity=".8"/></radialGradient><linearGradient id="rim" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f1d390"/><stop offset=".3" stop-color="#9b7751"/><stop offset=".62" stop-color="#3e342c"/><stop offset=".82" stop-color="#d4af73"/><stop offset="1" stop-color="#f1d798"/></linearGradient><clipPath id="c"><rect width="1200" height="300" rx="18"/></clipPath><clipPath id="optic"><circle cx="912" cy="125" r="93"/></clipPath></defs>
-<rect width="1200" height="300" rx="18" fill="url(#bg)"/>
-<g clip-path="url(#c)">
-<path d="M690 53L1085 10 1154 242 743 287Z" fill="#111713" opacity=".35" transform="translate(9 9)"/>
-<path d="M690 53L1085 10 1154 242 743 287Z" fill="#464943" stroke="#818477" stroke-width="1.3"/>
-<g fill="#c9c0a2" opacity=".25"><path d="M736 78h70v8h-70ZM812 78h35v8h-35ZM747 101h144v6H747ZM769 133h108v9H769ZM775 156h43v8h-43ZM831 156h25v8h-25ZM786 184h96v7h-96ZM1012 57h39v7h-39ZM1017 82h75v6h-75ZM1024 107h59v6h-59ZM1017 193h83v9h-83ZM1001 216h90v8h-90Z" transform="rotate(-7 900 135)"/></g>
-<path d="M977 199L1050 272" stroke="#0f1113" stroke-width="46" stroke-linecap="round" transform="translate(6 7)" opacity=".7"/>
-<path d="M976 195L1051 270" stroke="#5f4f3e" stroke-width="39" stroke-linecap="round"/><path d="M981 190L1054 263" stroke="url(#rim)" stroke-width="31" stroke-linecap="round"/><path d="M992 203L1047 258" stroke="#f3d5a0" stroke-width="3" stroke-linecap="round" opacity=".7"/>
-<circle cx="918" cy="131" r="111" fill="#000" opacity=".45"/>
-<circle cx="912" cy="125" r="107" fill="url(#rim)" stroke="#a9946d" stroke-width="2"/>
-<circle cx="912" cy="125" r="96" fill="#112729" stroke="#1a2729" stroke-width="4"/>
-<g clip-path="url(#optic)" fill="none" stroke-linecap="round">
-<path d="M817 119Q880 60 906 94T983 85M824 138Q876 79 913 111T992 101M827 156Q881 98 921 134T996 121M839 172Q884 120 921 151T994 139M855 183Q890 141 925 169T982 159" stroke="#e1c786" stroke-width="3.8" opacity=".75"/>
-<path d="M832 89L857 78M949 183L970 174M862 61L877 56" stroke="#e7dfc1" stroke-width="3"/>
-</g>
-<circle cx="912" cy="125" r="93" fill="url(#lens)" stroke="#aec0a0" stroke-width="1.5"/>
-<path d="M841 83Q868 37 927 44" fill="none" stroke="#f4f0ce" stroke-width="5.5" stroke-linecap="round" opacity=".7"/><path d="M971 178Q950 203 919 207" fill="none" stroke="#c2dfd1" stroke-width="2.5" stroke-linecap="round" opacity=".6"/>
-</g>
-<text x="67" y="167" fill="#f5eedc" font-family="Arial,sans-serif" font-size="90" font-weight="800" letter-spacing="-4">HARUSPEX</text>
-<text x="72" y="216" fill="#d3bb86" font-family="Arial,sans-serif" font-size="29">Explainable security analysis</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-labelledby="t d">
+  <title id="t">HARUSPEX</title>
+  <desc id="d">A magnifier reveals an illustrative feature contribution plot inside an executable file.</desc>
+  <path fill="#10151d" d="M0 0h1200v300H0z"/>
+  <g font-family="monospace">
+    <text x="50" y="147" font-weight="bold" font-size="105" letter-spacing="3" fill="#f5f6ed">HARUSPEX</text>
+    <text x="55" y="211" font-size="30" fill="#7edcf5">Explainable malware analysis</text>
+    <path fill="#263447" stroke="#7edcf5" stroke-width="3" d="M755 33h124l55 55v176H755zM879 33v55h55"/>
+    <text x="773" y="82" font-size="34" fill="#f5f6ed">.exe</text>
+    <path stroke="#72849c" stroke-width="7" d="M776 111h114m-114 25h85m-85 25h116m-116 25h78m-78 25h113m-113 25h79"/>
+  </g>
+  <path stroke="#c2ced9" stroke-width="29" stroke-linecap="round" d="M1041 201l77 62"/>
+  <circle cx="971" cy="134" r="104" fill="#10151d" stroke="#c2ced9" stroke-width="10"/>
+  <path fill="#ff795f" d="M971 71h45v16h-45zM971 123h73v16h-73zM971 175h29v16h-29z"/>
+  <path fill="#7edcf5" d="M971 97h-68v16h68zM971 149h-37v16h37z"/>
+  <path stroke="#fff" stroke-width="3" d="M971 54v159"/>
 </svg>
